@@ -73,6 +73,11 @@ begin
   return cid;
 end $$;
 
+grant usage on schema public to anon, authenticated;
+grant select, update on casais to authenticated;
+grant select on membros to authenticated;
+grant select, insert, update, delete on itens to authenticated;
+grant execute on function meus_casais() to authenticated;
 grant execute on function criar_casal(text) to authenticated;
 grant execute on function entrar_casal(text) to authenticated;
 
